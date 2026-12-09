@@ -1,10 +1,8 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import fs from "node:fs";
+import path from "node:path";
 
-// Best Excuse Wins (max 140 chars). Revised: the excuse-writing-the-excuse loop is the joke.
-const entry =
-  "I missed the deadline because I spent all week writing the perfect excuse for missing it — and honestly, this is better than the work.";
-
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
+// Best Excuse Wins — one line, max 140 chars.
+const line = "I missed the deadline because I spent all week writing the perfect excuse for missing it.";
+const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(dir, { recursive: true });
+fs.writeFileSync(path.join(dir, "entry.txt"), line, "utf8");
